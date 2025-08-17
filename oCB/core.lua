@@ -60,6 +60,7 @@ local Default				= {
 		spellFontShadowOffsetX = 1,
 		spellFontShadowOffsetY = -1,
 		spellOutline	= "Normal",
+		hide			= false,
 	},	
 	MirrorBar			= {
 		width 			= 320,
@@ -660,8 +661,17 @@ function oCB:OnInitialize()
 				name = "Target Bar", type = 'group', order = 5,
 				desc = "Target Cast Bar",
 				args = {
+					hide = {
+						name = "Hide", type = 'toggle', order = 1,
+						desc = "Hide the target castbar.",
+						get = function() return self.db.profile.TargetBar.hide end,
+						set = function()
+							self.db.profile.TargetBar.hide = not self.db.profile.TargetBar.hide									
+							self:UpdateTargetBarVisibility()							
+						end
+					},
 					width = {
-						name = "Width", type = 'range', min = 10, max = 500, step = 1, order = 1,
+						name = "Width", type = 'range', min = 10, max = 500, step = 1, order = 2,
 						desc = "Set the width of the target cast bar.",
 						get = function() return self.db.profile.TargetBar.width end,
 						set = function(v)
@@ -670,7 +680,7 @@ function oCB:OnInitialize()
 						end
 					},
 					height = {
-						name = "Height", type = 'range', min = 5, max = 50, step = 1, order = 2,
+						name = "Height", type = 'range', min = 5, max = 50, step = 1, order = 3,
 						desc = "Set the height of the target cast bar.",
 						get = function() return self.db.profile.TargetBar.height end,
 						set = function(v)
@@ -679,7 +689,7 @@ function oCB:OnInitialize()
 						end
 					},
 					border = {
-						name = "Border", type = 'text', order = 3,
+						name = "Border", type = 'text', order = 4,
 						desc = "Toggle the border.",
 						get = function() return self.db.profile.TargetBar.edgeFile end,
 						set = function(v)
@@ -689,7 +699,7 @@ function oCB:OnInitialize()
 						validate = {"Default","Tooltip","Shielded","None"}
 					},
 					stunborder = {
-						name = "Mechanic Indicator", type = 'text', order = 4,
+						name = "Mechanic Indicator", type = 'text', order = 5,
 						desc = "Enable border override for pacify-type interrupts.",
 						get = function() return self.db.profile.TargetBar.edgeFileStun end,
 						set = function(v)
@@ -698,7 +708,7 @@ function oCB:OnInitialize()
 						validate = {"None","Shielded"}
 					},
 					texture = {
-						name = "Texture", type = 'text', order = 5,
+						name = "Texture", type = 'text', order = 6,
 						desc = "Toggle the texture.",
 						get = function() return self.db.profile.TargetBar.texture end,
 						set = function(v)
@@ -708,14 +718,14 @@ function oCB:OnInitialize()
 						validate = {"Aluminium", "Armory", "BantoBar", "Bars", "Blizzard", "Bumps", "Button", "Charcoal", "Cilo", "Cloud", "Comet", "Dabs", "DarkBottom", "Diagonal", "Empty", "Falumn", "Fifths", "Flat", "Fourths", "Frost", "Glamour", "Glamour2", "Glamour3", "Glamour4", "Glamour5", "Glamour6", "Glamour7", "Glass", "Glaze", "Glaze2", "Gloss", "Graphite", "Grid", "Hatched", "Healbot", "LiteStep", "LiteStepLite", "Lyfe", "Melli", "MelliDark", "MelliDarkRough", "Minimalist", "Default", "Otravi", "Outline", "Perl", "Perl2", "Pill", "Rain", "Rocks", "Round", "Ruben", "Runes", "Skewed", "Smooth", "Smoothv2", "Smudge", "Steel", "Striped", "Tube", "Water", "Wglass", "Wisps", "Xeon"}
 					},
 					hideicon = {
-						name = "Hide Icon", type = 'toggle', order = 5,
+						name = "Hide Icon", type = 'toggle', order = 6,
 						desc = "Show/Hide the icon.",
 						get = function() return self.db.profile.TargetBar.hideIcon end,
 						set = function()
 							self.db.profile.TargetBar.hideIcon = not self.db.profile.TargetBar.hideIcon
 							self:Layout("TargetBar", "TargetBar")
 						end
-					},
+					},					
 					font = {
 						name = "Font", type = 'group',
 						desc = "Set the font size of different elements.",

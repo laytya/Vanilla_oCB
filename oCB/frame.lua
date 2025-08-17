@@ -172,3 +172,14 @@ function oCB:HideBlizzCB()
 	CastingBarFrame:UnregisterEvent("SPELLCAST_CHANNEL_START")
 	CastingBarFrame:UnregisterEvent("SPELLCAST_CHANNEL_STOP")
 end
+
+function oCB:UpdateTargetBarVisibility()
+    local f = self.frames["TargetBar"]
+    if not f then return end
+
+    if oCB.db.profile.TargetBar.hide then
+        f:Hide()
+    else
+        f:Show()
+    end
+end
