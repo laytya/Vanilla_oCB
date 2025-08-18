@@ -957,6 +957,10 @@ end
 
 function oCB:TargetCastStart(target, spell, start, duration, channeling)
   
+  if oCB.db.profile.TargetBar.hide then
+    return
+  end
+  
   local uname = UnitExists("target") and UnitName("target") or false
   local casttime, icon, mechanic
   local test = not self.db.profile.lock
@@ -1012,6 +1016,9 @@ function oCB:TargetCastStart(target, spell, start, duration, channeling)
 end
 
 function oCB:TargetCastStop(target,spell)
+  if oCB.db.profile.TargetBar.hide then
+    return
+  end
   if type(spell) =="number" then spell = SpellInfo(spell) end
   if Casters[target] and (Interrupts[spell] ~= nil or spell == "fail") then
     local c = spell ~= "fail" and self.db.profile.Colors.TargetStopped or self.db.profile.Colors.TargetComplete
